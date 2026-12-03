@@ -13,10 +13,12 @@ import {
   ChevronRight,
   Inbox,
   AlertCircle,
+  Plus,
 } from 'lucide-react';
 import { DashboardShell } from '@/components/layout/DashboardShell';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { ConfirmStatusModal } from '@/components/ui/ConfirmStatusModal';
+import { CreateBookingModal } from '@/components/bookings/CreateBookingModal';
 import { useAuth } from '@/components/ui/AuthContext';
 import { useToast } from '@/components/ui/ToastContext';
 import { fetchBookings, updateBookingStatus } from '@/services/bookingService';
@@ -73,6 +75,7 @@ function BookingsContent() {
   const [modalBooking, setModalBooking] = useState<Booking | null>(null);
   const [targetStatus, setTargetStatus] = useState<BookingStatus | null>(null);
   const [updatingStatus, setUpdatingStatus] = useState(false);
+  const [createOpen, setCreateOpen] = useState(false);
 
   // Sync URL query changes (e.g., clicking sidebar status links)
   useEffect(() => {
@@ -270,14 +273,24 @@ function BookingsContent() {
               <strong className="text-espresso-900">{pagination?.total ?? 0}</strong> bookings
             </span>
 
-            <button
-              type="button"
-              onClick={handleClearFilters}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-saffron-700 hover:bg-saffron-50 transition-colors"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Clear all filters</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleClearFilters}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-saffron-700 hover:bg-saffron-50 transition-colors"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Clear all filters</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setCreateOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-semibold shadow-xs transition-colors"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>New Booking</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -547,6 +560,15 @@ function BookingsContent() {
         onCancel={() => {
           setModalBooking(null);
           setTargetStatus(null);
+        }}
+      />
+
+      <CreateBookingModal
+        open={createOpen}
+        onClose={() => setCreateOpen(false)}
+        onCreated={() => {
+          setPage(1);
+          loadBookings();
         }}
       />
     </DashboardShell>

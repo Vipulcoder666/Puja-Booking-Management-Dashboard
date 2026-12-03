@@ -12,6 +12,7 @@ import { fetchDashboardAnalytics, fetchDashboardStats } from '@/services/dashboa
 import { fetchBookings } from '@/services/bookingService';
 import { Booking, DashboardAnalytics, DashboardStats } from '@/types/booking';
 import { formatDate, formatINR } from '@/lib/formatters';
+import { getPujaMedia } from '@/lib/pujaMedia';
 
 function DashboardContent() {
   const { admin } = useAuth();
@@ -66,32 +67,44 @@ function DashboardContent() {
           </div>
         )}
 
-        {/* Top Action Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="font-serif text-2xl font-bold text-espresso-900">
-              Namaste, {admin?.name || 'Admin'}
-            </h2>
-            <p className="text-xs text-espresso-700">
-              Overview of all devotee sankalps and scheduled temple rituals
-            </p>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <button
-              onClick={loadDashboard}
-              disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-ivory-300 bg-white hover:bg-ivory-100 text-xs font-semibold text-espresso-800 transition-colors"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-              <span>Refresh</span>
-            </button>
-            <Link
-              href="/bookings"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-saffron-600 hover:bg-saffron-700 text-white text-xs font-semibold shadow-xs transition-colors"
-            >
-              <span>Manage Bookings</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
+        {/* Aaradhya Setu Temple Desk Hero Banner */}
+        <div className="relative rounded-2xl overflow-hidden border border-gold-200 shadow-sm">
+          <img
+            src="/images/temple-hero.jpg"
+            alt="Aaradhya Setu Temple Sanctum"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-espresso-900/90 via-espresso-900/75 to-saffron-700/55" />
+          <div className="relative z-10 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 text-white">
+            <div className="space-y-1 max-w-xl">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-gold-200">
+                Aaradhya Setu • Sacred Temple Desk
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold leading-tight">
+                Namaste, {admin?.name || 'Admin'}
+              </h2>
+              <p className="text-xs sm:text-sm text-ivory-200">
+                Coordinating Vedic Pujas, personalized Sankalps, Chadhava offerings &amp; prasad
+                dispatch across 120+ partner temples.
+              </p>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <button
+                onClick={loadDashboard}
+                disabled={loading}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/25 bg-white/15 hover:bg-white/25 backdrop-blur-sm text-xs font-semibold text-white transition-colors"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+                <span>Refresh</span>
+              </button>
+              <Link
+                href="/bookings"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-saffron-600 hover:bg-saffron-500 text-white text-xs font-semibold shadow-sm transition-colors"
+              >
+                <span>Manage Bookings</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
 
@@ -141,7 +154,9 @@ function DashboardContent() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-ivory-200 text-sm">
-                  {recentBookings.map((b) => (
+                  {recentBookings.map((b) => {
+                    const media = getPujaMedia(b.pujaName);
+                    return (
                     <tr key={b._id} className="hover:bg-ivory-50/80 transition-colors">
                       <td className="py-3.5 px-5 font-semibold text-saffron-700">
                         <Link href={`/bookings/${b.bookingId}`} className="hover:underline">
@@ -149,7 +164,19 @@ function DashboardContent() {
                         </Link>
                       </td>
                       <td className="py-3.5 px-4 font-medium text-espresso-900">{b.devoteeName}</td>
-                      <td className="py-3.5 px-4 text-espresso-700">{b.pujaName}</td>
+                      <td className="py-3.5 px-4">
+                        <div className="flex items-center gap-2.5">
+                          <img
+                            src={media.image}
+                            alt={b.pujaName}
+                            className="w-9 h-9 rounded-lg object-cover border border-ivory-300 shrink-0"
+                          />
+                          <div>
+                            <p className="font-medium text-espresso-900">{b.pujaName}</p>
+                            <p className="text-[11px] text-espresso-700">{media.temple}</p>
+                          </div>
+                        </div>
+                      </td>
                       <td className="py-3.5 px-4 text-espresso-700 whitespace-nowrap">
                         {formatDate(b.scheduledDate)}
                       </td>
@@ -160,7 +187,8 @@ function DashboardContent() {
                         <StatusBadge status={b.status} />
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

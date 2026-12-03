@@ -28,6 +28,7 @@ import {
 } from '@/types/booking';
 import { formatDate, formatINR } from '@/lib/formatters';
 import { ApiError } from '@/lib/api';
+import { getPujaMedia } from '@/lib/pujaMedia';
 
 const STATUS_OPTIONS: Array<'All' | BookingStatus> = [
   'All',
@@ -349,7 +350,21 @@ function BookingsContent() {
                           <p className="font-medium text-espresso-900">{b.devoteeName}</p>
                           <p className="text-xs text-espresso-700">{b.phone}</p>
                         </td>
-                        <td className="py-3.5 px-4 text-espresso-800">{b.pujaName}</td>
+                        <td className="py-3.5 px-4">
+                          <div className="flex items-center gap-2.5">
+                            <img
+                              src={getPujaMedia(b.pujaName).image}
+                              alt={b.pujaName}
+                              className="w-8 h-8 rounded-lg object-cover border border-ivory-300 shrink-0"
+                            />
+                            <div>
+                              <p className="font-medium text-espresso-800">{b.pujaName}</p>
+                              <p className="text-[11px] text-espresso-700">
+                                {getPujaMedia(b.pujaName).temple}
+                              </p>
+                            </div>
+                          </div>
+                        </td>
                         <td className="py-3.5 px-4 text-espresso-700 whitespace-nowrap">
                           {formatDate(b.createdAt)}
                         </td>

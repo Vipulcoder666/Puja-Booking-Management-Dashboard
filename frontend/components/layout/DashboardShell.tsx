@@ -121,9 +121,11 @@ export function DashboardShell({
         {/* Brand */}
         <div className="h-16 px-4 border-b border-ivory-300 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-saffron-500 to-saffron-700 flex items-center justify-center text-white shadow-sm shrink-0">
-              <Flame className="w-5 h-5" />
-            </div>
+            <img
+              src="/images/aaradhya-logo.jpg"
+              alt="Aaradhya Setu Logo"
+              className="w-9 h-9 rounded-xl object-cover border border-gold-200 shadow-sm shrink-0"
+            />
             {!collapsed && (
               <div className="min-w-0">
                 <p className="font-serif text-lg font-bold leading-none text-espresso-900 truncate">

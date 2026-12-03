@@ -31,6 +31,7 @@ import {
 import { Booking, BookingStatus, PaymentStatus } from '@/types/booking';
 import { formatDate, formatDateTime, formatINR } from '@/lib/formatters';
 import { ApiError } from '@/lib/api';
+import { getPujaMedia } from '@/lib/pujaMedia';
 
 const ALL_STATUSES: BookingStatus[] = ['Pending', 'Confirmed', 'In Progress', 'Completed'];
 
@@ -267,11 +268,26 @@ function BookingDetailsContent() {
                   </h3>
                 </div>
 
-                <div>
-                  <p className="text-lg font-bold text-espresso-900">{booking.pujaName}</p>
-                  <p className="text-sm text-espresso-700 mt-1 leading-relaxed">
-                    {booking.pujaDescription || 'Traditional Vedic Puja performed by certified Acharyas.'}
-                  </p>
+                <div className="flex flex-col sm:flex-row gap-4 items-start">
+                  <img
+                    src={getPujaMedia(booking.pujaName).image}
+                    alt={booking.pujaName}
+                    className="w-full sm:w-36 h-32 sm:h-28 rounded-xl object-cover border border-gold-200 shadow-xs shrink-0"
+                  />
+                  <div className="flex-1">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <span className="px-2.5 py-0.5 rounded-full bg-gold-100 border border-gold-200 text-[11px] font-semibold text-gold-500">
+                        {getPujaMedia(booking.pujaName).category}
+                      </span>
+                      <span className="text-xs text-espresso-700 font-medium">
+                        {getPujaMedia(booking.pujaName).temple}
+                      </span>
+                    </div>
+                    <p className="text-lg font-bold text-espresso-900">{booking.pujaName}</p>
+                    <p className="text-sm text-espresso-700 mt-1 leading-relaxed">
+                      {booking.pujaDescription || 'Traditional Vedic Puja performed by certified Acharyas.'}
+                    </p>
+                  </div>
                 </div>
 
                 <div>

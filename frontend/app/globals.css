@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-ivory: #faf6f0;
+  --text-espresso: #2b1e16;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--text-espresso);
+  overflow-x: hidden;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3ece0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d7c7b2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c69749;
+}
